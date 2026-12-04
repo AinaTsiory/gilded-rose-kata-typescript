@@ -1,0 +1,23 @@
+import { AgedBrieUpdater } from './aged-brie-updater';
+import { BackstagePassUpdater } from './backstage-pass-updater';
+import { DegradingItemUpdater } from './degrading-item-updater';
+import { Item } from './item';
+import { ItemUpdater } from './item-updater';
+import { SulfurasUpdater } from './sulfuras-updater';
+
+const AGED_BRIE = 'Aged Brie';
+const SULFURAS = 'Sulfuras, Hand of Ragnaros';
+const BACKSTAGE_PASSES = 'Backstage passes to a TAFKAL80ETC concert';
+
+const DEFAULT_UPDATER = new DegradingItemUpdater(1);
+const UPDATERS_BY_NAME = new Map<string, ItemUpdater>([
+  [AGED_BRIE, new AgedBrieUpdater()],
+  [SULFURAS, new SulfurasUpdater()],
+  [BACKSTAGE_PASSES, new BackstagePassUpdater()],
+]);
+
+export class ItemUpdaterFactory {
+  updaterFor(item: Item): ItemUpdater {
+    return UPDATERS_BY_NAME.get(item.name) ?? DEFAULT_UPDATER;
+  }
+}
