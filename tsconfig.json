@@ -6,6 +6,7 @@
     "noImplicitAny": false,
     "esModuleInterop": true,
     "skipLibCheck": true,
+    "types": ["jest", "node"],
     "outDir": "dist"
   },
   "include": ["src", "test"]

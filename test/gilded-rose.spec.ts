@@ -123,3 +123,42 @@ describe('inventory', () => {
     expect(() => new GildedRose([]).updateQuality()).not.toThrow();
   });
 });
+
+describe('Conjured items', () => {
+  const CONJURED = 'Conjured Mana Cake';
+
+  it('lose two quality per day', () => {
+    expectState(updateOnce(CONJURED, 10, 20), 9, 18);
+  });
+
+  it('lose four quality once past the sell-by date', () => {
+    expectState(updateOnce(CONJURED, 0, 20), -1, 16);
+    expectState(updateOnce(CONJURED, -3, 20), -4, 16);
+  });
+
+  it('never have negative quality', () => {
+    expectState(updateOnce(CONJURED, 5, 1), 4, 0);
+    expectState(updateOnce(CONJURED, 5, 0), 4, 0);
+    expectState(updateOnce(CONJURED, 0, 3), -1, 0);
+  });
+
+  it('include any item whose name starts with Conjured', () => {
+    expectState(updateOnce('Conjured Elixir of the Mongoose', 5, 10), 4, 8);
+  });
+});
+
+describe('invalid input', () => {
+  it('rejects a null inventory at construction', () => {
+    expect(() => new GildedRose(null as unknown as Item[])).toThrow(TypeError);
+  });
+
+  it('rejects a null item', () => {
+    const app = new GildedRose([null as unknown as Item]);
+    expect(() => app.updateQuality()).toThrow(TypeError);
+  });
+
+  it('rejects an item without name', () => {
+    const app = new GildedRose([new Item(null, 5, 10)]);
+    expect(() => app.updateQuality()).toThrow(TypeError);
+  });
+});
