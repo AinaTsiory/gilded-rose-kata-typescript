@@ -8,8 +8,10 @@ import { SulfurasUpdater } from './sulfuras-updater';
 const AGED_BRIE = 'Aged Brie';
 const SULFURAS = 'Sulfuras, Hand of Ragnaros';
 const BACKSTAGE_PASSES = 'Backstage passes to a TAFKAL80ETC concert';
+const CONJURED_PREFIX = 'Conjured';
 
 const DEFAULT_UPDATER = new DegradingItemUpdater(1);
+const CONJURED_UPDATER = new DegradingItemUpdater(2);
 const UPDATERS_BY_NAME = new Map<string, ItemUpdater>([
   [AGED_BRIE, new AgedBrieUpdater()],
   [SULFURAS, new SulfurasUpdater()],
@@ -18,6 +20,11 @@ const UPDATERS_BY_NAME = new Map<string, ItemUpdater>([
 
 export class ItemUpdaterFactory {
   updaterFor(item: Item): ItemUpdater {
-    return UPDATERS_BY_NAME.get(item.name) ?? DEFAULT_UPDATER;
+    const updater = UPDATERS_BY_NAME.get(item.name);
+    if (updater) {
+      return updater;
+    }
+
+    return item.name.startsWith(CONJURED_PREFIX) ? CONJURED_UPDATER : DEFAULT_UPDATER;
   }
 }
