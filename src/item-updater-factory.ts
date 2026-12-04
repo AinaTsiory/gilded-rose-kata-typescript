@@ -20,6 +20,13 @@ const UPDATERS_BY_NAME = new Map<string, ItemUpdater>([
 
 export class ItemUpdaterFactory {
   updaterFor(item: Item): ItemUpdater {
+    if (item == null) {
+      throw new TypeError('item is required');
+    }
+    if (item.name == null) {
+      throw new TypeError('item name is required');
+    }
+
     const updater = UPDATERS_BY_NAME.get(item.name);
     if (updater) {
       return updater;

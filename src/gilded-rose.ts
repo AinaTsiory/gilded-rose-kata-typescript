@@ -7,6 +7,9 @@ export class GildedRose {
   items: Array<Item>;
 
   constructor(items = [] as Array<Item>) {
+    if (items === null) {
+      throw new TypeError('items is required');
+    }
     this.items = items;
   }
 

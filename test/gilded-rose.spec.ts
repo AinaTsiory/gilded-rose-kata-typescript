@@ -146,3 +146,19 @@ describe('Conjured items', () => {
     expectState(updateOnce('Conjured Elixir of the Mongoose', 5, 10), 4, 8);
   });
 });
+
+describe('invalid input', () => {
+  it('rejects a null inventory at construction', () => {
+    expect(() => new GildedRose(null as unknown as Item[])).toThrow(TypeError);
+  });
+
+  it('rejects a null item', () => {
+    const app = new GildedRose([null as unknown as Item]);
+    expect(() => app.updateQuality()).toThrow(TypeError);
+  });
+
+  it('rejects an item without name', () => {
+    const app = new GildedRose([new Item(null, 5, 10)]);
+    expect(() => app.updateQuality()).toThrow(TypeError);
+  });
+});
